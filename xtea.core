@@ -1,12 +1,14 @@
 CAPI=2:
 
-name : secworks:crypto:xtea:0
+name: secworks:crypto:xtea:0
+description: Verilog implementation of the XTEA block cipher with a 128-bit key.
+license: BSD-2-Clause
 
 filesets:
   rtl:
     files:
-      - src/rtl/xtea.v
       - src/rtl/xtea_core.v
+      - src/rtl/xtea.v
     file_type : verilogSource
 
   tb:
@@ -15,27 +17,21 @@ filesets:
       - src/tb/tb_xtea_core.v
     file_type : verilogSource
 
-  openlane: {files : [data/sky130.tcl : {file_type : tclSource}]}
-
 targets:
   default:
     filesets: [rtl]
 
   lint:
-    default_tool : verilator
+    flow: lint
+    flow_options:
+      tool: verilator
     filesets : [rtl]
-    tools:
-      verilator:
-        mode : lint-only
     toplevel : xtea
 
-  sky130:
-    default_tool: openlane
-    filesets: [rtl, openlane]
-    toplevel: xtea
-
   tb_xtea: &tb
-    default_tool: icarus
+    flow: sim
+    flow_options:
+      tool: icarus
     filesets: [rtl, tb]
     toplevel : tb_xtea
 
