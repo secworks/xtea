@@ -216,7 +216,7 @@ module xtea(
                     config_we = 1'h1;
 
                   if (address == ADDR_ROUNDS)
-                    config_we = 1'h1;
+                    rounds_we = 1'h1;
 
                   if ((address >= ADDR_KEY0) && (address <= ADDR_KEY3))
                     key_we = 1'h1;

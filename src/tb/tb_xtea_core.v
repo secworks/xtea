@@ -298,6 +298,51 @@ module tb_xtea_core();
 
 
   //----------------------------------------------------------------
+  // tc_rounds()
+  //
+  // Encrypt and then decrypt with the given number of rounds.
+  //----------------------------------------------------------------
+  task tc_rounds(input [5 : 0] rounds, input [63 : 0] expected);
+    begin
+      $display("*** TC rounds %02d - encryption and decryption started.", rounds);
+      tc_ctr = tc_ctr + 1;
+      tb_rounds = rounds;
+      tb_key = 128'h000102030405060708090a0b0c0d0e0f;
+
+      tb_block = 64'h4142434445464748;
+      tb_encdec = 1'h1;
+      tb_next = 1'h1;
+      #(2 * CLK_PERIOD);
+      tb_next = 1'h0;
+      wait_ready();
+
+      if (tb_result != expected)
+        begin
+          $display("Incorrect encryption result. Expected 0x%016x, Got 0x%016x", expected, tb_result);
+          error_ctr = error_ctr + 1;
+        end
+
+      tb_block = expected;
+      tb_encdec = 1'h0;
+      tb_next = 1'h1;
+      #(2 * CLK_PERIOD);
+      tb_next = 1'h0;
+      wait_ready();
+
+      if (tb_result != 64'h4142434445464748)
+        begin
+          $display("Incorrect decryption result. Expected 0x4142434445464748, Got 0x%016x", tb_result);
+          error_ctr = error_ctr + 1;
+        end
+
+      tb_rounds = 6'h20;
+      $display("*** TC rounds %02d completed.", rounds);
+      $display("");
+    end
+  endtask // tc_rounds
+
+
+  //----------------------------------------------------------------
   // xtea_core_test
   //
   // Test vectors from:
@@ -313,6 +358,9 @@ module tb_xtea_core();
 
       tc1();
       tc2();
+      tc_rounds(6'h01, 64'hdcd7cf45477ce5ef);
+      tc_rounds(6'h10, 64'hdea0b0b40966b066);
+      tc_rounds(6'h00, 64'hfce22584245503ef);
 
       display_test_result();
       $display("");
