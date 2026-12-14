@@ -197,7 +197,7 @@ module xtea_core(
           if (encdec)
             sum_new = 32'h0;
           else
-            sum_new = DELTA * NUM_ROUNDS;
+            sum_new = DELTA * {(rounds == 6'h0), rounds};
         end
 
 
@@ -322,7 +322,7 @@ module xtea_core(
             else
               update_v0 = 1'h1;
 
-            if (round_ctr_reg == (rounds - 1))
+            if (round_ctr_reg == (rounds - 6'h1))
               begin
                 ready_new     = 1'h1;
                 ready_we      = 1'h1;

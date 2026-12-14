@@ -62,6 +62,8 @@ module tb_xtea();
   localparam ADDR_CONFIG       = 8'h0a;
   localparam CONFIG_ENCDEC_BIT = 0;
 
+  localparam ADDR_ROUNDS       = 8'h0c;
+
   localparam ADDR_KEY0         = 8'h10;
   localparam ADDR_KEY1         = 8'h11;
   localparam ADDR_KEY2         = 8'h12;
@@ -368,6 +370,73 @@ module tb_xtea();
 
 
   //----------------------------------------------------------------
+  // tc3()
+  //
+  // Encrypt and decrypt with 16 rounds set through the API.
+  //----------------------------------------------------------------
+  task tc3;
+    begin : tc3
+      reg [31 : 0] res0;
+      reg [31 : 0] res1;
+
+      tc_ctr = tc_ctr + 1;
+
+      $display("*** TC3 - encryption and decryption with 16 rounds started.");
+
+      write_word(ADDR_KEY0, 32'h00010203);
+      write_word(ADDR_KEY1, 32'h04050607);
+      write_word(ADDR_KEY2, 32'h08090a0b);
+      write_word(ADDR_KEY3, 32'h0c0d0e0f);
+
+      write_word(ADDR_BLOCK0, 32'h41424344);
+      write_word(ADDR_BLOCK1, 32'h45464748);
+
+      write_word(ADDR_CONFIG, 32'h1);
+      write_word(ADDR_ROUNDS, 32'h10);
+      write_word(ADDR_CTRL, 32'h2);
+
+      wait_ready();
+
+      read_word(ADDR_RESULT0);
+      res0 = read_data;
+      read_word(ADDR_RESULT1);
+      res1 = read_data;
+
+      if ({res0, res1} != 64'hdea0b0b40966b066)
+        begin
+          $display("*** Incorrect encryption result. Expected 64'hdea0b0b40966b066, got 0x%016x", {res0, res1});
+          error_ctr = error_ctr + 1;
+        end
+
+      write_word(ADDR_BLOCK0, res0);
+      write_word(ADDR_BLOCK1, res1);
+
+      write_word(ADDR_CONFIG, 32'h0);
+      write_word(ADDR_ROUNDS, 32'h10);
+      write_word(ADDR_CTRL, 32'h2);
+
+      wait_ready();
+
+      read_word(ADDR_RESULT0);
+      res0 = read_data;
+      read_word(ADDR_RESULT1);
+      res1 = read_data;
+
+      if ({res0, res1} != 64'h4142434445464748)
+        begin
+          $display("*** Incorrect decryption result. Expected 64'h4142434445464748, got 0x%016x", {res0, res1});
+          error_ctr = error_ctr + 1;
+        end
+
+      write_word(ADDR_ROUNDS, 32'h20);
+
+      $display("*** TC3 completed.");
+      $display("");
+    end
+  endtask // tc3
+
+
+  //----------------------------------------------------------------
   // xtea_core_test
   //
   // Test vectors from:
@@ -383,6 +452,7 @@ module tb_xtea();
 
       tc1();
       tc2();
+      tc3();
 
       display_test_result();
       $display("");
