@@ -65,7 +65,9 @@ module xtea(
   localparam CTRL_NEXT_BIT     = 1;
 
   localparam ADDR_STATUS       = 8'h09;
+  /* verilator lint_off UNUSEDPARAM */
   localparam STATUS_READY_BIT  = 0;
+  /* verilator lint_on UNUSEDPARAM */
 
   localparam ADDR_CONFIG       = 8'h0a;
   localparam CONFIG_ENCDEC_BIT = 0;
