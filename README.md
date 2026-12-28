@@ -1,6 +1,17 @@
 # xtea
 Verilog implementation of the xtea block cipher.
 
+### Actions
+[![Icarus Verilog](https://github.com/secworks/xtea/actions/workflows/icarus.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/icarus.yml)
+[![Verilator lint](https://github.com/secworks/xtea/actions/workflows/verilator.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/verilator.yml)
+[![Lattice iCE40](https://github.com/secworks/xtea/actions/workflows/ice40.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/ice40.yml)
+[![Lattice ECP5](https://github.com/secworks/xtea/actions/workflows/ecp5.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/ecp5.yml)
+[![Gowin](https://github.com/secworks/xtea/actions/workflows/gowin.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/gowin.yml)
+[![AMD Artix-7](https://github.com/secworks/xtea/actions/workflows/artix7.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/artix7.yml)
+[![LibreLane SKY130](https://github.com/secworks/xtea/actions/workflows/sky130.yml/badge.svg?branch=master&event=workflow_dispatch)](https://github.com/secworks/xtea/actions/workflows/sky130.yml)
+[![LibreLane GF180MCU](https://github.com/secworks/xtea/actions/workflows/gf180mcu.yml/badge.svg?branch=master&event=workflow_dispatch)](https://github.com/secworks/xtea/actions/workflows/gf180mcu.yml)
+[![Actionlint](https://github.com/secworks/xtea/actions/workflows/actionlint.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/xtea/actions/workflows/actionlint.yml)
+
 ## Status
 The core is done and is functionally correct.
 (As far as I know.)
